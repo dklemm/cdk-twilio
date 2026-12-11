@@ -2,7 +2,7 @@
 // SDK once however many of these constructs it uses. The AWS SDK is left out:
 // the Lambda Node.js runtime provides it.
 import { build } from "esbuild";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 rmSync("assets", { recursive: true, force: true });
@@ -22,18 +22,23 @@ const { metafile } = await build({
 });
 
 // The bundle is a copy of these packages, so it ships their licenses.
+// Packages spell these names many ways (delayed-stream has `License` and
+// `Readme.md`), and only a case-sensitive file system, as on CI, tells them apart.
+const fileLike = (dir, pattern) => {
+  const name = readdirSync(dir).find((f) => pattern.test(f));
+  return name && join(dir, name);
+};
+
 const packages = new Map();
 for (const input of Object.keys(metafile.inputs)) {
   const match = input.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
   if (!match || packages.has(match[1])) continue;
   const { name, version } = JSON.parse(readFileSync(join(match[1], "package.json"), "utf8"));
-  const file = ["LICENSE", "LICENSE.md", "LICENSE.txt", "license", "LICENCE"]
-    .map((f) => join(match[1], f))
-    .find(existsSync);
+  const file = fileLike(match[1], /^licen[cs]e(\.(md|txt))?$/i);
   // A few packages (agent-base, https-proxy-agent) keep it at the end of their README.
   const text = file
     ? readFileSync(file, "utf8")
-    : readFileSync(join(match[1], "README.md"), "utf8")
+    : readFileSync(fileLike(match[1], /^readme\.md$/i), "utf8")
         .split(/^#*\s*License\s*$/m)[1]
         ?.replace(/^\s*[-=]+\s*$/m, ""); // a setext heading's underline
   if (!text?.trim()) throw new Error(`${name} has no license text to ship`);
