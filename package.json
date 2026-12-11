@@ -1,0 +1,68 @@
+{
+  "name": "@dklemm/cdk-twilio",
+  "version": "0.1.0",
+  "description": "AWS CDK constructs for Twilio TaskRouter, Event Streams and Data Destinations, as CloudFormation custom resources.",
+  "license": "MIT",
+  "author": "Daniel Klemm",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dklemm/cdk-twilio.git"
+  },
+  "homepage": "https://github.com/dklemm/cdk-twilio#readme",
+  "bugs": {
+    "url": "https://github.com/dklemm/cdk-twilio/issues"
+  },
+  "keywords": [
+    "aws-cdk",
+    "cdk",
+    "construct",
+    "twilio",
+    "taskrouter",
+    "event-streams",
+    "custom-resource"
+  ],
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "bundle": "node scripts/bundle.mjs",
+    "build": "rm -rf lib && tsc -p tsconfig.build.json && npm run bundle",
+    "typecheck": "tsc -p tsconfig.json",
+    "pretest": "npm run bundle",
+    "test": "vitest run",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run typecheck && npm test",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "aws-cdk-lib": "^2.200.0",
+    "constructs": "^10.0.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.1189.0",
+    "@types/node": "^26.6.12",
+    "aws-cdk-lib": "^2.279.0",
+    "constructs": "^10.8.1",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.2",
+    "twilio": "^5.13.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
