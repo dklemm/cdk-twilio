@@ -58,7 +58,7 @@
     "constructs": "^10.8.1",
     "esbuild": "^0.28.2",
     "prettier": "^3.10.2",
-    "twilio": "^5.13.1",
+    "twilio": "^6.4.0",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
