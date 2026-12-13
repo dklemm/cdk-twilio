@@ -37,6 +37,6 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      - run: npm install --no-save aws-cdk-lib@2.200.0 constructs@10.0.0
+      - run: npm install --no-save aws-cdk-lib@2.224.0 constructs@10.0.0
       - run: npm run typecheck
       - run: npm test

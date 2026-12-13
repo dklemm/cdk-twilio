@@ -18,7 +18,7 @@ This is a community package, not made or supported by Twilio.
 npm install @dklemm/cdk-twilio
 ```
 
-It needs `aws-cdk-lib` 2.200 or later and `constructs` 10.
+It needs `aws-cdk-lib` 2.224 or later (the first with `NODEJS_24_X`) and `constructs` 10.
 
 ## Credentials
 
