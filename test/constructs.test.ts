@@ -17,7 +17,7 @@ const handlers = Object.values(resources).filter(
   (r) => r.Type === "AWS::Lambda::Function" && r.Properties.Handler.startsWith("index."),
 );
 
-test("every handler runs on Node.js 22 from the one bundle", () => {
+test("every handler runs on Node.js 24 from the one bundle", () => {
   expect(handlers.map((h) => h.Properties.Handler).sort()).toEqual([
     "index.activity",
     "index.dataDestination",
@@ -27,7 +27,7 @@ test("every handler runs on Node.js 22 from the one bundle", () => {
     "index.workflow",
     "index.workspace",
   ]);
-  expect(new Set(handlers.map((h) => h.Properties.Runtime))).toEqual(new Set(["nodejs22.x"]));
+  expect(new Set(handlers.map((h) => h.Properties.Runtime))).toEqual(new Set(["nodejs24.x"]));
   expect(new Set(handlers.map((h) => JSON.stringify(h.Properties.Code)))).toHaveProperty("size", 1);
 });
 

@@ -17,7 +17,7 @@ export function handlerFunction(
   return new lambda.Function(scope, id, {
     code: lambda.Code.fromAsset(bundle),
     handler: `index.${handler}`,
-    runtime: lambda.Runtime.NODEJS_22_X,
+    runtime: lambda.Runtime.NODEJS_24_X,
     timeout,
   });
 }
