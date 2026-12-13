@@ -1,6 +1,6 @@
 {
   "name": "@dklemm/cdk-twilio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "AWS CDK constructs for Twilio TaskRouter, Event Streams and Data Destinations, as CloudFormation custom resources.",
   "license": "MIT",
   "author": "Daniel Klemm",
