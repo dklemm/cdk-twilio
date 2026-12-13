@@ -178,7 +178,7 @@ All the Lambdas share one prebuilt bundle, shipped in this package, so your app 
 construct still adds two Lambdas to your stack, its handler and the provider's, and a sink with subscriptions adds four.
 Each Lambda can read only the secret you give its construct. Twilio's rate limit errors (429) are retried with backoff.
 
-The handlers run on Node.js 22. The bundle includes the Twilio SDK and its dependencies, whose licenses are in
+The handlers run on Node.js 24. The bundle includes the Twilio SDK and its dependencies, whose licenses are in
 `assets/handlers/THIRD-PARTY-LICENSES.txt`.
 
 ## Development

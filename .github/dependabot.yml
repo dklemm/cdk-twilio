@@ -9,6 +9,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
     # Skip releases younger than a week. Most malicious npm releases are found
     # and pulled within days.
     cooldown:
@@ -16,11 +18,17 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # Kept with the Lambda runtime, Node 24.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
     cooldown:
       default-days: 7
     groups:
